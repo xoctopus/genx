@@ -23,8 +23,8 @@ func (e Code) Message() string {
 	}
 }
 
-// StatusCode http status describer
-func (e Code) StatusCode() int {
+// CodeStatus returns the status code associated with the code
+func (e Code) CodeStatus() int {
 	switch e {
 	default:
 		return 0
@@ -35,8 +35,8 @@ func (e Code) StatusCode() int {
 	}
 }
 
-// CodeIdentifier returns the unique identifier of the code
-func (e Code) CodeIdentifier() string {
+// CodeKey returns the unique key of the code
+func (e Code) CodeKey() string {
 	switch e {
 	default:
 		return ""

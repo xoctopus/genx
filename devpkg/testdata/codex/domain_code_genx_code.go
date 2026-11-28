@@ -23,8 +23,8 @@ func (e DomainCode) Message() string {
 	}
 }
 
-// CodeIdentifier returns the unique identifier of the code
-func (e DomainCode) CodeIdentifier() string {
+// CodeKey returns the unique key of the code
+func (e DomainCode) CodeKey() string {
 	switch e {
 	default:
 		return ""
@@ -41,8 +41,8 @@ func (e DomainCode) CodeIdentifier() string {
 	}
 }
 
-// CodeHint returns the message which can be presented to users
-func (e DomainCode) CodeHint() string {
+// CodeTitle returns the title of the code, which can be presented to users
+func (e DomainCode) CodeTitle() string {
 	switch e {
 	default:
 		return ""

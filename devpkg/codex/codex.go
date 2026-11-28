@@ -21,11 +21,11 @@ type Error struct {
 	name      string
 	typ       types.Type
 	domain    string // prefix of Message: `@code domain` if annotated, else UPPER(package)::UPPER(TypeName)
-	keyDomain string // prefix of CodeIdentifier: `@code domain` if annotated, else UPPER(package)
+	keyDomain string // prefix of CodeKey: `@code domain` if annotated, else UPPER(package)
 	undefined *pkgx.Constant
 	list      []*pkgx.Constant
 	statuses  map[*pkgx.Constant]string
-	hints     map[*pkgx.Constant]string
+	titles    map[*pkgx.Constant]string
 }
 
 func (e *Error) IsValid() bool {
@@ -63,16 +63,16 @@ func (e *Error) add(c *pkgx.Constant) {
 							name,
 							anno.Value(),
 						)
-					case "hint":
-						hint := strings.TrimSpace(anno.Value())
-						if len(hint) == 0 {
-							hint = doc.Title(name)
+					case "title":
+						title := strings.TrimSpace(anno.Value())
+						if len(title) == 0 {
+							title = doc.Title(name)
 						}
-						if len(hint) == 0 {
-							log.Printf("[SkipErr] [genx:code]: empty hint: [%s:@code hint]", name)
+						if len(title) == 0 {
+							log.Printf("[SkipErr] [genx:code]: empty title: [%s:@code title]", name)
 							continue
 						}
-						e.hints[c] = hint
+						e.titles[c] = title
 					}
 				}
 			}
@@ -119,7 +119,8 @@ func (e *Error) CodeMessageCases(ctx context.Context) s.Snippet {
 	return s.Snippets(s.NewLine(1), ss...)
 }
 
-func (e *Error) StatusDescriberCases(ctx context.Context) s.Snippet {
+// CodeStatusCases generates code snippet for status cases of constants annotated by `@code api`
+func (e *Error) CodeStatusCases(ctx context.Context) s.Snippet {
 	ss := make([]s.Snippet, 0, len(e.statuses))
 
 	for _, c := range e.list {
@@ -143,8 +144,8 @@ func (e *Error) StatusDescriberCases(ctx context.Context) s.Snippet {
 	return s.Snippets(s.NewLine(1), ss...)
 }
 
-// CodeIdentifierCases generates code snippet for identifier cases: ${DOMAIN}::${KEY}
-func (e *Error) CodeIdentifierCases(ctx context.Context) s.Snippet {
+// CodeKeyCases generates code snippet for key cases: ${DOMAIN}::${KEY}
+func (e *Error) CodeKeyCases(ctx context.Context) s.Snippet {
 	ss := []s.Snippet{
 		s.Compose(
 			s.Indent(1),
@@ -178,11 +179,11 @@ func (e *Error) CodeIdentifierCases(ctx context.Context) s.Snippet {
 	return s.Snippets(s.NewLine(1), ss...)
 }
 
-// CodeHintCases generates code snippet for hint cases of constants annotated by `@code hint`
-func (e *Error) CodeHintCases(ctx context.Context) s.Snippet {
-	ss := make([]s.Snippet, 0, len(e.hints))
+// CodeTitleCases generates code snippet for title cases of constants annotated by `@code title`
+func (e *Error) CodeTitleCases(ctx context.Context) s.Snippet {
+	ss := make([]s.Snippet, 0, len(e.titles))
 	for _, v := range e.list {
-		hint, ok := e.hints[v]
+		title, ok := e.titles[v]
 		if !ok {
 			continue
 		}
@@ -197,7 +198,7 @@ func (e *Error) CodeHintCases(ctx context.Context) s.Snippet {
 			s.Compose(
 				s.Indent(2),
 				s.Block("return "),
-				s.BlockRaw(hint),
+				s.BlockRaw(title),
 			),
 		)
 	}
@@ -256,7 +257,7 @@ func NewErrors(g genx.Context) *Errors {
 				name:      elem.TypeName(),
 				list:      make([]*pkgx.Constant, 0),
 				statuses:  make(map[*pkgx.Constant]string),
-				hints:     make(map[*pkgx.Constant]string),
+				titles:    make(map[*pkgx.Constant]string),
 			}
 		}
 		es.e[typ].add(elem)

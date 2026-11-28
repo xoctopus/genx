@@ -35,33 +35,36 @@ func TestG_Generate(t *testing.T) {
 func TestGeneratedCode(t *testing.T) {
 	var (
 		_ codex.HasMessageCode = testdata.CODE__ERROR1
+		_ codex.HasKeyCode     = testdata.CODE__ERROR1
+		_ codex.HasStatusCode  = testdata.CODE__ERROR1
+		_ codex.HasTitleCode   = testdata.DOMAIN_CODE__PARSE
 		_ codex.CanBeCode      = testdata.CODE__ERROR1
 		_ codex.CanBeCode      = testdata.DOMAIN_CODE__PARSE
 	)
 
-	t.Run("CodeIdentifier", func(t *testing.T) {
-		testx.Expect(t, testdata.CODE_UNDEFINED.CodeIdentifier(), testx.Equal("TESTDATA::UNDEFINED"))
-		testx.Expect(t, testdata.CODE__ERROR1.CodeIdentifier(), testx.Equal("TESTDATA::ERROR1"))
-		testx.Expect(t, testdata.DOMAIN_CODE__PARSE.CodeIdentifier(), testx.Equal("DOMAIN_NAME::PARSE"))
-		testx.Expect(t, testdata.Code(100).CodeIdentifier(), testx.Equal(""))
+	t.Run("CodeKey", func(t *testing.T) {
+		testx.Expect(t, testdata.CODE_UNDEFINED.CodeKey(), testx.Equal("TESTDATA::UNDEFINED"))
+		testx.Expect(t, testdata.CODE__ERROR1.CodeKey(), testx.Equal("TESTDATA::ERROR1"))
+		testx.Expect(t, testdata.DOMAIN_CODE__PARSE.CodeKey(), testx.Equal("DOMAIN_NAME::PARSE"))
+		testx.Expect(t, testdata.Code(100).CodeKey(), testx.Equal(""))
 	})
 
-	t.Run("CodeHint", func(t *testing.T) {
-		_, ok := any(testdata.CODE__ERROR1).(interface{ CodeHint() string })
+	t.Run("CodeTitle", func(t *testing.T) {
+		_, ok := any(testdata.CODE__ERROR1).(codex.HasTitleCode)
 		testx.Expect(t, ok, testx.BeFalse())
 
-		testx.Expect(t, testdata.DOMAIN_CODE__PARSE.CodeHint(), testx.Equal("parse failed"))
-		testx.Expect(t, testdata.DOMAIN_CODE__PARAMETER.CodeHint(), testx.Equal("please check the input parameters"))
-		testx.Expect(t, testdata.DOMAIN_CODE__HANDLE.CodeHint(), testx.Equal(""))
-		testx.Expect(t, testdata.DOMAIN_CODE__INTERNAL.CodeHint(), testx.Equal(""))
-		testx.Expect(t, testdata.DOMAIN_CODE_UNDEFINED.CodeHint(), testx.Equal(""))
+		testx.Expect(t, testdata.DOMAIN_CODE__PARSE.CodeTitle(), testx.Equal("parse failed"))
+		testx.Expect(t, testdata.DOMAIN_CODE__PARAMETER.CodeTitle(), testx.Equal("please check the input parameters"))
+		testx.Expect(t, testdata.DOMAIN_CODE__HANDLE.CodeTitle(), testx.Equal(""))
+		testx.Expect(t, testdata.DOMAIN_CODE__INTERNAL.CodeTitle(), testx.Equal(""))
+		testx.Expect(t, testdata.DOMAIN_CODE_UNDEFINED.CodeTitle(), testx.Equal(""))
 	})
 
 	t.Run("Offset", func(t *testing.T) {
 		testx.Expect(t, int(testdata.CODE_UNDEFINED), testx.Equal(int(testdata.DomainOffset)))
 		testx.Expect(t, int(testdata.CODE__ERROR1), testx.Equal(100001))
 		testx.Expect(t, testdata.CODE__ERROR1.Message(), testx.Equal("[TESTDATA::CODE:100001] error1 message"))
-		testx.Expect(t, testdata.CODE__ERROR1.CodeIdentifier(), testx.Equal("TESTDATA::ERROR1"))
+		testx.Expect(t, testdata.CODE__ERROR1.CodeKey(), testx.Equal("TESTDATA::ERROR1"))
 	})
 
 	t.Run("CodeValues", func(t *testing.T) {

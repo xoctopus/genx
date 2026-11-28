@@ -16,12 +16,12 @@ import (
 var (
 	//go:embed codex.message.tpl
 	template []byte
-	//go:embed codex.status-describer.tpl
-	templateDescriber []byte
-	//go:embed codex.identifier.tpl
-	templateIdentifier []byte
-	//go:embed codex.hint.tpl
-	templateHint []byte
+	//go:embed codex.status.tpl
+	templateStatus []byte
+	//go:embed codex.key.tpl
+	templateKey []byte
+	//go:embed codex.title.tpl
+	templateTitle []byte
 	//go:embed codex.values.tpl
 	templateValues []byte
 
@@ -83,26 +83,26 @@ func (x *g) generate(c genx.Context, e *Error) {
 	if len(e.statuses) > 0 {
 		args = append(
 			args,
-			// @def StatusDescriberCases
-			s.Arg(ctx, "StatusDescriberCases", e.StatusDescriberCases(ctx)),
+			// @def CodeStatusCases
+			s.Arg(ctx, "CodeStatusCases", e.CodeStatusCases(ctx)),
 		)
-		ss = append(ss, s.Template(bytes.NewReader(templateDescriber), args...))
+		ss = append(ss, s.Template(bytes.NewReader(templateStatus), args...))
 	}
 
 	args = append(
 		args,
-		// @def CodeIdentifierCases
-		s.Arg(ctx, "CodeIdentifierCases", e.CodeIdentifierCases(ctx)),
+		// @def CodeKeyCases
+		s.Arg(ctx, "CodeKeyCases", e.CodeKeyCases(ctx)),
 	)
-	ss = append(ss, s.Template(bytes.NewReader(templateIdentifier), args...))
+	ss = append(ss, s.Template(bytes.NewReader(templateKey), args...))
 
-	if len(e.hints) > 0 {
+	if len(e.titles) > 0 {
 		args = append(
 			args,
-			// @def CodeHintCases
-			s.Arg(ctx, "CodeHintCases", e.CodeHintCases(ctx)),
+			// @def CodeTitleCases
+			s.Arg(ctx, "CodeTitleCases", e.CodeTitleCases(ctx)),
 		)
-		ss = append(ss, s.Template(bytes.NewReader(templateHint), args...))
+		ss = append(ss, s.Template(bytes.NewReader(templateTitle), args...))
 	}
 
 	args = append(
