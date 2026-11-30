@@ -125,7 +125,7 @@ func (x *g) doc(prefix string, d *docx.Meta) string {
 
 func (x *g) docNamed(c genx.Context, typename string) s.Snippet {
 	o := c.Package().TypeNames().ElementByName(typename)
-	must.NotNilF(o, "type '%s' not found in package $s", typename, c.Package().Path())
+	must.NotNilF(o, "type '%s' not found in package %s", typename, c.Package().Path())
 	return s.Block(x.doc(typename, docx.Parse(o.Doc())))
 }
 

@@ -1,12 +1,23 @@
 
 <a name="HEAD"></a>
-## [HEAD](https://github.com/xoctopus/genx/compare/v0.4.2...HEAD)
+## [HEAD](https://github.com/xoctopus/genx/compare/v0.4.3...HEAD)
 
-> 2026-11-11
+> 0001-01-01
+
+
+<a name="v0.4.3"></a>
+## [v0.4.3](https://github.com/xoctopus/genx/compare/v0.4.2...v0.4.3)
+
+> 2026-11-29
 
 ### Docs
 
 * update CHANGELOG
+
+### BREAKING CHANGE
+
+
+- CodeIdentifier() is generated as CodeKey().
 
 
 <a name="v0.4.2"></a>

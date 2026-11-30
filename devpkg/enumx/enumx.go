@@ -262,10 +262,14 @@ func NewEnums(g genx.Context) *Enums {
 	// Elements has been ordered by node(position)
 	for elem := range es.p.Constants().Elements() {
 		typ := elem.Type()
-		if _, ok := typ.(*types.Named); !ok {
+		named, ok := typ.(*types.Named)
+		if !ok {
 			continue
 		}
 		if elem.Value().Kind() != constant.Int {
+			continue
+		}
+		if pkg := named.Obj().Pkg(); pkg == nil || pkg.Path() != es.p.Unwrap().Path() {
 			continue
 		}
 

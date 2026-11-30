@@ -225,7 +225,13 @@ func NewErrors(g genx.Context) *Errors {
 
 	for elem := range es.p.Constants().Elements() {
 		typ := elem.Type()
-		if _, ok := typ.(*types.Named); !ok {
+		named, ok := typ.(*types.Named)
+		if !ok {
+			continue
+		}
+		// code types must be declared in this package, skip consts of foreign
+		// named types, such as `time.Duration`
+		if pkg := named.Obj().Pkg(); pkg == nil || pkg.Path() != es.p.Unwrap().Path() {
 			continue
 		}
 		if elem.Value().Kind() != constant.Int {
@@ -234,7 +240,10 @@ func NewErrors(g genx.Context) *Errors {
 
 		if _, ok := es.e[typ]; !ok {
 			te := es.p.TypeNames().ElementByName(elem.TypeName())
-			must.BeTrue(te != nil)
+			must.BeTrueF(te != nil,
+				"typename not found: %s. [TYPE:%s]",
+				elem.TypeName(), typ.String(),
+			)
 
 			keyDomain := stringsx.UpperSnakeCase(es.p.Unwrap().Name())
 			domain := keyDomain + "::" + stringsx.UpperSnakeCase(elem.TypeName())
