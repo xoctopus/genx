@@ -1,8 +1,14 @@
 
 <a name="HEAD"></a>
-## [HEAD](https://github.com/xoctopus/genx/compare/v0.4.3...HEAD)
+## [HEAD](https://github.com/xoctopus/genx/compare/v0.4.4...HEAD)
 
 > 0001-01-01
+
+
+<a name="v0.4.4"></a>
+## [v0.4.4](https://github.com/xoctopus/genx/compare/v0.4.3...v0.4.4)
+
+> 2026-11-30
 
 
 <a name="v0.4.3"></a>

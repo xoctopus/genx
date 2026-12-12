@@ -90,13 +90,13 @@ func (e *Enum) add(c *pkgx.Constant) {
 					continue
 				}
 				k := strings.ToLower(key)
-				if k == "string" || k == "value" || key == "text" {
+				if k == "string" || k == "value" || k == "text" {
 					continue
 				}
 				switch strings.ToLower(method) {
 				case "map":
 					if _, ok := e.mapping[key]; ok {
-						o.mapping[o.name] = anno.Value()
+						o.mapping[key] = anno.Value()
 					}
 				case "ext":
 					k = stringsx.UpperCamelCase(key)
@@ -238,7 +238,7 @@ func (e *Enum) MappingAttributes(ctx context.Context, name string) s.Snippet {
 		ss = append(
 			ss,
 			s.Compose(s.Indent(1), s.Block("case "), expose, s.Block(":")),
-			s.Compose(s.Indent(2), f(kind, v.mapping[v.name])),
+			s.Compose(s.Indent(2), f(kind, v.mapping[name])),
 		)
 	}
 

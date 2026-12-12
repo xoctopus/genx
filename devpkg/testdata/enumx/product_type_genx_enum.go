@@ -18,6 +18,8 @@ func ParseProductType(key string) (ProductType, error) {
 		return PRODUCT_TYPE__MEN_CLOTH, nil
 	case "SMART_PHONE":
 		return PRODUCT_TYPE__SMART_PHONE, nil
+	case "BOOK":
+		return PRODUCT_TYPE__BOOK, nil
 	default:
 		var v ProductType
 		if _, err := fmt.Sscanf(key, "UNKNOWN_%d", &v); err != nil {
@@ -32,6 +34,7 @@ func (ProductType) EnumValues() []any {
 	return []any{
 		PRODUCT_TYPE__MEN_CLOTH,
 		PRODUCT_TYPE__SMART_PHONE,
+		PRODUCT_TYPE__BOOK,
 	}
 }
 
@@ -40,6 +43,7 @@ func (ProductType) Values() []ProductType {
 	return []ProductType{
 		PRODUCT_TYPE__MEN_CLOTH,
 		PRODUCT_TYPE__SMART_PHONE,
+		PRODUCT_TYPE__BOOK,
 	}
 }
 
@@ -50,6 +54,8 @@ func (v ProductType) String() string {
 		return "MEN_CLOTH"
 	case PRODUCT_TYPE__SMART_PHONE:
 		return "SMART_PHONE"
+	case PRODUCT_TYPE__BOOK:
+		return "BOOK"
 	default:
 		return fmt.Sprintf("UNKNOWN_%d", v)
 	}
@@ -62,6 +68,8 @@ func (v ProductType) Text() string {
 		return "男装"
 	case PRODUCT_TYPE__SMART_PHONE:
 		return "智能手机"
+	case PRODUCT_TYPE__BOOK:
+		return "图书"
 	default:
 		return v.String()
 	}
@@ -94,8 +102,24 @@ func (v ProductType) Category() ProductCategory {
 		return ProductCategory(PRODUCT_CATEGORY__CLOTHING)
 	case PRODUCT_TYPE__SMART_PHONE:
 		return ProductCategory(PRODUCT_CATEGORY__3C)
+	case PRODUCT_TYPE__BOOK:
+		return ProductCategory(PRODUCT_CATEGORY__3C)
 	default:
 		return *new(ProductCategory)
+	}
+}
+
+// Status describes Status attribute
+func (v ProductType) Status() Status {
+	switch v {
+	case PRODUCT_TYPE__MEN_CLOTH:
+		return Status(STATUS__ENABLED)
+	case PRODUCT_TYPE__SMART_PHONE:
+		return Status(STATUS__DISABLED)
+	case PRODUCT_TYPE__BOOK:
+		return *new(Status)
+	default:
+		return *new(Status)
 	}
 }
 
