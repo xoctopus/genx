@@ -15,7 +15,7 @@ func Parse#Type#(key string) (#Type#, error) {
 	#StringToValueCases#
 	default:
 		var v #Type#
-		if _, err := #fmt.Sscanf#(key, "UNKNOWN_%d", &v); err != nil {
+		if _, err := #fmt.Sscanf#(key, "UNKNOWN_%d", &v); err == nil {
 			return v, nil
 		}
 		return #UnknownValue#, #github.com/xoctopus/x/enumx.ParseErrorFor#[#Type#](key)

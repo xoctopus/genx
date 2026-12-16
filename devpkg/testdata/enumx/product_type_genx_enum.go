@@ -22,7 +22,7 @@ func ParseProductType(key string) (ProductType, error) {
 		return PRODUCT_TYPE__BOOK, nil
 	default:
 		var v ProductType
-		if _, err := fmt.Sscanf(key, "UNKNOWN_%d", &v); err != nil {
+		if _, err := fmt.Sscanf(key, "UNKNOWN_%d", &v); err == nil {
 			return v, nil
 		}
 		return PRODUCT_TYPE_UNKNOWN, enumx.ParseErrorFor[ProductType](key)

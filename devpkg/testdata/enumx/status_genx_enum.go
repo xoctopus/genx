@@ -20,7 +20,7 @@ func ParseStatus(key string) (Status, error) {
 		return STATUS__DISABLED, nil
 	default:
 		var v Status
-		if _, err := fmt.Sscanf(key, "UNKNOWN_%d", &v); err != nil {
+		if _, err := fmt.Sscanf(key, "UNKNOWN_%d", &v); err == nil {
 			return v, nil
 		}
 		return STATUS_UNKNOWN, enumx.ParseErrorFor[Status](key)

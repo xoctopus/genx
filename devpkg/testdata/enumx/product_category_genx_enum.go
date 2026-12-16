@@ -20,7 +20,7 @@ func ParseProductCategory(key string) (ProductCategory, error) {
 		return PRODUCT_CATEGORY__3C, nil
 	default:
 		var v ProductCategory
-		if _, err := fmt.Sscanf(key, "UNKNOWN_%d", &v); err != nil {
+		if _, err := fmt.Sscanf(key, "UNKNOWN_%d", &v); err == nil {
 			return v, nil
 		}
 		return PRODUCT_CATEGORY_UNKNOWN, enumx.ParseErrorFor[ProductCategory](key)

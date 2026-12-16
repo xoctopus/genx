@@ -20,7 +20,7 @@ func ParseGender(key string) (Gender, error) {
 		return GENDER__FEMALE, nil
 	default:
 		var v Gender
-		if _, err := fmt.Sscanf(key, "UNKNOWN_%d", &v); err != nil {
+		if _, err := fmt.Sscanf(key, "UNKNOWN_%d", &v); err == nil {
 			return v, nil
 		}
 		return GENDER_UNKNOWN, enumx.ParseErrorFor[Gender](key)
