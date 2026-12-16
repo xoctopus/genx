@@ -1,8 +1,22 @@
 
 <a name="HEAD"></a>
-## [HEAD](https://github.com/xoctopus/genx/compare/v0.4.4...HEAD)
+## [HEAD](https://github.com/xoctopus/genx/compare/v0.4.5...HEAD)
 
-> 0001-01-01
+> 2026-12-16
+
+### Fix
+
+* **enumx:** fix inverted fmt.Sscanf error check in generated Parse
+
+
+<a name="v0.4.5"></a>
+## [v0.4.5](https://github.com/xoctopus/genx/compare/v0.4.4...v0.4.5)
+
+> 2026-12-13
+
+### Fix
+
+* **enumx:** key per-option mappings by mapping name
 
 
 <a name="v0.4.4"></a>

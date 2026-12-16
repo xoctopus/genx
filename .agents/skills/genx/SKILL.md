@@ -74,7 +74,7 @@ func main() {
 - `code`: 错误码 (`Message()`, `CodeKey()`; 可选常量 `@code api=StatusXxx` 生成状态码 `CodeStatus()`, `@code title` 生成 `CodeTitle()`). 参见 [generator-codex.spec.md](references/generator-codex.spec.md)
 - `context`: 上下文注入. 参见 [generator-contextx.spec.md](references/generator-contextx.spec.md)
 - `doc`: 运行时文档. 参见 [generator-docx.spec.md](references/generator-docx.spec.md)
-- `enum`: 枚举. 参见 [generator-enumx.spec.md](references/generator-enumx.spec.md)
+- `enum`: 枚举 (`Enum`, `CanBeEnum`; 可选 `@enum storage`, `@enum map.`, `@enum ext.`, `@enum cat` 生成 `Catalog()`). 参见 [generator-enumx.spec.md](references/generator-enumx.spec.md)
 - `uintstr`: 无符号整型序列号反序列化. 参见 [generator-uintstr.spec.md](references/generator-uintstr.spec.md)
 
 ## 实现参考

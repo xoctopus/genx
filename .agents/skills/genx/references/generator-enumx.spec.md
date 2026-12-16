@@ -47,9 +47,35 @@ storage 可选: `text`, `string`, `varchar`, `enum`
 
 参见 `github.com/xoctopus/genx/devpkg/testdata/enumx/gender.go`
 
+### 枚举分类树
+
+如果需要为枚举常量声明单父分类树层级关系, 可以在枚举值注释中标注 `@enum cat`.
+
+格式为 `@enum cat={父常量名}`. 同一枚举的不同常量可以指向同一个父类型, 也可以自引用当前枚举或指向同包内的其他枚举类型.
+
+同包约束:
+
+- 父常量必须是**同包内**已定义的非零整型常量 (与 `@enum map.` 约束一致); 如需关联其他包的枚举常量, 请先在同包声明常量别名.
+
+生成期校验规则:
+
+- 单父约束: 同一个枚举常量至多标注 1 条 `@enum cat`.
+- 自身非零: `*_UNKNOWN` 及编译期整数值为 `0` 的常量不允许标注 `@enum cat`.
+- 父节点有效且非零: 父常量必须存在, 且为编译期值非 `0` 的整型常量.
+- 包内无环: 生成期收集同包内全部 `@enum cat` 边做环检测 (覆盖自环, 同枚举环, 跨枚举环), 成环时报错中止.
+
+生成规则:
+
+- 仅当枚举至少有一个常量标注了 `@enum cat` 时, 额外生成 `var _ enumx.Catalog = (*T)(nil)` 与 `Catalog() any` 方法 (未标注的常量及未知值返回 `nil`).
+- 未标注 `@enum cat` 的枚举生成结果不受影响.
+- 生成的枚举可直接配合 `github.com/xoctopus/x/enumx` 的 `Path`, `Ancestor[T]`, `IsDescendantOf`, `BuildTree` 使用.
+
+参见 `github.com/xoctopus/genx/devpkg/testdata/enumx/catalog`
+
 注意
 
 - `@enum map.` 映射其他枚举类型
 - `@enum ext.` 映射文本(string)
+- `@enum cat=` 声明单父分类树父节点 (仅限同包非零整型常量)
 - 如果 storage=enum, `@enum enum=...` 可以覆盖 `String` 方法的返回值.
   + 参见 `github.com/xoctopus/genx/devpkg/testdata/enumx/enable_status.go`

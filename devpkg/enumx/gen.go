@@ -108,6 +108,9 @@ func (x *g) generate(c genx.Context, e *Enum) {
 	}
 
 	ss := []s.Snippet{s.Template(bytes.NewReader(template), args...)}
+	if e.HasCatalog() {
+		ss = append(ss, e.Catalog(ctx, pkgid))
+	}
 	for _, name := range e.ExtendKeys() {
 		ss = append(ss, e.ExtendAttributes(ctx, name))
 	}

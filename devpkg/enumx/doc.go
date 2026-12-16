@@ -29,6 +29,19 @@
 // The text description is extracted from the constant's comment.
 // If no comment is provided, the `<NAME>` is used as the fallback text.
 //
+// # Annotations
+//
+//   - `@enum storage=<type>` (type doc): `int` (default) or `text`/`string`/`varchar`/`enum`.
+//   - `@enum enum=<name>` (constant doc): overrides `String()` when `storage=enum`.
+//   - `@enum map.<Method>=<Type>` (type doc) and `@enum map.<Method>=<Const>` (constant doc):
+//     generates mapping methods to another enum type in the same package.
+//   - `@enum ext.<Method>=<Text>` (constant doc): generates string attribute methods
+//     (`string`, `text`, `value` are reserved).
+//   - `@enum cat=<Const>` (constant doc): declares a single-parent catalog tree node and
+//     generates `enumx.Catalog` (`Catalog() any`). Targets must be non-zero integer constants
+//     in the same package. Zero/`*_UNKNOWN` constants cannot be annotated, each constant allows
+//     at most one `@enum cat`, and package-wide cycles are rejected at generation time.
+//
 // Example:
 //
 //	// Status

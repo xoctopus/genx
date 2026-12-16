@@ -21,3 +21,6 @@
 go.work
 
 internal/dumper/std/std.list
+
+.claude/
+.cursor/
